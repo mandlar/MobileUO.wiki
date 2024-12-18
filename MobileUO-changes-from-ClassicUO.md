@@ -1,1 +1,152 @@
-TBD
+Modified files inside of MobileUO from ClassicUO base. These are all the files that are NOT symlinked.
+
+* ClassicUO/src/Configuration/
+  * Profile.cs
+  * ProfileManager.cs
+  * Settings.cs
+* ClassicUO/src/Game/
+  * CircleOfTransparency.cs
+  * GameCursor.cs
+  * World.cs
+* ClassicUO/src/Game/Data/
+  * NONE
+* ClassicUO/src/Game/GameObjects/
+  * DragEffect.cs
+  * Land.cs
+* ClassicUO/src/Game/GameObjects/Views/
+  * AnimatedEffectView.cs
+  * ItemView.cs
+  * LightningEffectView.cs
+  * MobileView.cs
+  * MovingEffectView.cs
+  * MultiView.cs
+  * StaticView.cs
+  * TileView.cs
+* ClassicUO/src/Game/Managers/
+  * AnimatedStaticsManager.cs
+  * AudioManager.cs
+  * AuraManager.cs
+  * UIManager.cs
+* ClassicUO/src/Game/Map/
+  * NONE
+* ClassicUO/src/Game/Scenes/
+  * GameScene.cs
+  * LoginScene.cs
+* ClassicUO/src/Game/UI/
+  * Tooltip.cs
+* ClassicUO/src/Game/UI/Controls/
+  * AlphaBlendControl.cs
+  * Button.cs
+  * ButtonTileArt.cs
+  * Checkbox.cs
+  * Control.cs
+  * GumpPic.cs
+  * GumpPicTiled.cs
+  * GumpPicWithWidth.cs
+  * HitBox.cs
+  * HtmlControl.cs
+  * ItemGump.cs
+  * Line.cs
+  * NiceButton.cs
+  * ResizePic.cs
+  * StaticPic.cs
+  * StbTextBox.cs
+  * TextureControl.cs
+  * WorldViewport.cs
+* ClassicUO/src/Game/UI/Gumps/
+  * BuffGump.cs
+  * Gump.cs
+  * HealthBarGump.cs
+  * InfoBarGump.cs
+  * MiniMapGump.cs
+  * ModernBookGump.cs
+  * PaperdollGump.cs
+  * ResizableGump.cs
+  * ShopGump.cs
+  * SystemChatControl.cs
+  * WorldMapGump.cs
+  * WorldViewportGump.cs
+* ClassicUO/src/Game/UI/Gumps/CharCreation/
+  * NONE
+* ClassicUO/src/Game/UI/Gumps/Login/
+  * LoginGump.cs
+* ClassicUO/src/Input/
+  * Keyboard.cs
+* ClassicUO/src/Interfaces/
+  * NONE
+* ClassicUO/src/IO/
+  * UOFile.cs
+  * UOFileLoader.cs
+  * UOFileManager.cs
+* ClassicUO/src/IO/Audio/
+  * Sound.cs
+  * UOMusic.cs
+  * UOSound.cs
+* ClassicUO/src/IO/Audio/MP3Sharp
+  * NONE
+* ClassicUO/src/IO/Audio/MP3Sharp/Decoding/
+  * NONE
+* ClassicUO/src/IO/Audio/MP3Sharp/Decoding/Decoders/
+  * NONE
+* ClassicUO/src/IO/Audio/MP3Sharp/Decoding/Decoders/LayerI/
+  * NONE
+* ClassicUO/src/IO/Audio/MP3Sharp/Decoding/Decoders/LayerII/
+  * NONE
+* ClassicUO/src/IO/Audio/MP3Sharp/Decoding/Decoders/LayerIII/
+  * NONE
+* ClassicUO/src/IO/Audio/MP3Sharp/IO/
+  * NONE
+* ClassicUO/src/IO/Audio/MP3Sharp/Support/
+  * NONE
+* ClassicUO/src/IO/Resources/
+  * AnimationsLoader.cs
+  * AnimDataLoader.cs
+  * ArtLoader.cs
+  * FontsLoader.cs
+  * GumpsLoader.cs
+  * HuesLoader.cs
+  * LightsLoader.cs
+  * MapLoader.cs
+  * MultiLoader.cs
+  * MultiMapLoader.cs
+  * ProfessionLoader.cs
+  * SkillsLoader.cs
+  * SoundsLoader.cs
+  * SpeechesLoader.cs
+  * TexmapsLoader.cs
+  * TileDataLoader.cs
+* ClassicUO/src/Network/
+  * PackerHandlers.cs
+  * Plugin.cs
+* ClassicUO/src/Network/Encryption/
+  * NONE
+* ClassicUO/src/Renderer/
+  * Batcher2D.cs
+  * Fonts.cs
+  * RenderedText.cs
+  * ShaderHueTranslator.cs
+  * SpriteFont.cs
+  * Texture2DCache.CS
+  * UOTexture.cs
+  * XBREffect.cs
+* ClassicUO/src/Renderer/fonts/
+  * NONE
+* ClassicUO/src/shaders/
+  * NONE
+* ClassicUO/src/Utility/
+  * Exstentions.cs
+  * QueuedPool.cs
+  * UnsafeMemoryManager.cs
+  * ZLib.cs
+* ClassicUO/src/Utility/Collections/
+  * NONE
+* ClassicUO/src/Utility/JSON/
+  * NONE
+* ClassicUO/src/Utility/Logging/
+  * NONE
+* ClassicUO/src/Utility/Platforms/
+  * NONE
+* ClassicUO/src/Utility/StbTextedit/
+  * NONE
+* ClassicUO/src/Utility/ZLib/
+  * NONE
