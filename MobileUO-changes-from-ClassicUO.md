@@ -2,14 +2,24 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
 
 * ClassicUO/src/Configuration/
   * Profile.cs
+    * public bool UseXBR { get; set; } = false;
+    * ReadGumps(): GUMP_TYPE.GT_ASSISTANTMACROBUTTON and GUMP_TYPE.GT_ASSISTANTHOTKEYBUTTON
   * ProfileManager.cs
+    * public static System.Action ProfileLoaded;
+    * Load(): ProfileLoaded?.Invoke();
   * Settings.cs
+    * [JsonProperty("internal_assistant")] public bool EnableInternalAssistant { get; set; } = true;
 * ClassicUO/src/Game/
   * CircleOfTransparency.cs
+    * public static void Dispose() function added
   * GameCursor.cs
+    * GameCursor(): commented out  if (pixels != null && pixels.Length != 0) block
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
+    * public void Dispose() function added
   * World.cs
+    * Clear(): Land.Dispose(); call added
 * ClassicUO/src/Game/Data/
-  * NONE
+  * **NONE**
 * ClassicUO/src/Game/GameObjects/
   * DragEffect.cs
   * Land.cs
