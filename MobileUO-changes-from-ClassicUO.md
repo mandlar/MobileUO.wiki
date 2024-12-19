@@ -44,11 +44,17 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
     * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
 * ClassicUO/src/Game/Managers/
   * AnimatedStaticsManager.cs
+    * Process(): added if logic: if (offset < info->FrameCount && o.index + 0x4000 < static_data.Length)
   * AudioManager.cs
+    * StopMusic(): added logic to stop sounds, see block below //NOTE: Also discard sounds
   * AuraManager.cs
+    * public static void Dispose() function added
   * UIManager.cs
+    * Clear(): added logic to clear - Gumps.Clear(); and for loop on _mouseDownControls to null them
+    * public static void Dispose() function added
+    * public static Control GetMouseOverControl(Point position) vs private static Control GetMouseOverControl(Point position)
 * ClassicUO/src/Game/Map/
-  * NONE
+  * **NONE**
 * ClassicUO/src/Game/Scenes/
   * GameScene.cs
   * LoginScene.cs
