@@ -264,7 +264,9 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
     * adds ClearResources(); override 
 * ClassicUO/src/Network/
   * PackerHandlers.cs
+    * OpenUrl(): adds if (UnityEngine.Application.isMobilePlatform) block
   * Plugin.cs
+    * 
 * ClassicUO/src/Network/Encryption/
   * NONE
 * ClassicUO/src/Renderer/
