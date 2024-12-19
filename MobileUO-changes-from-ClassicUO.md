@@ -168,10 +168,19 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * **NONE**
 * ClassicUO/src/Game/UI/Gumps/Login/
   * LoginGump.cs
+    * LoginGump(): 
+      * //Upscale arrow button on mobile
+      * Commented out HtmlControls for PayPal donate / Patreon
+  * Added UpscaleNextArrow() function
+  * Update(): //Setting ButtonGraphicNormal resets the button's Width and Height so we need to apply the upscaling again
+  * public class PasswordStbTextBox : StbTextBox vs private class PasswordStbTextBox : StbTextBox
+  * public enum Buttons vs private enum Buttons
 * ClassicUO/src/Input/
   * Keyboard.cs
+    * added private to setters for Alt, Shift and Ctrl variables
+      * look up git blame to see why
 * ClassicUO/src/Interfaces/
-  * NONE
+  * **NONE**
 * ClassicUO/src/IO/
   * UOFile.cs
   * UOFileLoader.cs
