@@ -22,16 +22,26 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * **NONE**
 * ClassicUO/src/Game/GameObjects/
   * DragEffect.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
   * Land.cs
+    * **No changes except white spaces. Convert to symlink**
 * ClassicUO/src/Game/GameObjects/Views/
   * AnimatedEffectView.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
   * ItemView.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
   * LightningEffectView.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
   * MobileView.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
   * MovingEffectView.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
   * MultiView.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
   * StaticView.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
   * TileView.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
 * ClassicUO/src/Game/Managers/
   * AnimatedStaticsManager.cs
   * AudioManager.cs
@@ -135,6 +145,8 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * Fonts.cs
   * RenderedText.cs
   * ShaderHueTranslator.cs
+    * class renamed internal static class ShaderHueTranslator vs internal static class ShaderHuesTraslator. **Revert back and symlink the file**
+    * cascade effect: **revert rename in other files and symlink them if that's the only change**
   * SpriteFont.cs
   * Texture2DCache.CS
   * UOTexture.cs
