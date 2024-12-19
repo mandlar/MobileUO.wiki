@@ -132,19 +132,40 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
     * Draw(): commented out if (_scene.UseAltLights) and else if (_scene.UseLights)
 * ClassicUO/src/Game/UI/Gumps/
   * BuffGump.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * Gump.cs
+    * Added enums:  GT_ASSISTANTMACROBUTTON, GT_ASSISTANTHOTKEYBUTTON
+    * Added variables:  private Button closeButton; and public static bool CloseButtonsEnabled;
+    * added functions for making sure close button is always on top: OnChildAdded(), InitCloseButton(), UpdateCloseButton()
+    * Dispose(): added close button dispose if (closeButton != null && closeButton.IsDisposed == false)
   * HealthBarGump.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * InfoBarGump.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * MiniMapGump.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * ModernBookGump.cs
+    * OnMouseDown(): //NOTE: Show touchscreen keyboard when abstract text box is selected
   * PaperdollGump.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * ResizableGump.cs
+    * ResizableGump(): //Upscale resize button on mobile
   * ShopGump.cs
+    * GenerateVirtualTextures(): added parameter keepData true to GumpsLoader.Instance.GetTexture()
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * SystemChatControl.cs
+    * Dispose(): added foreach (var chatLineTime in _textEntries) to destroy them
   * WorldMapGump.cs
+    * added variables: private bool readyToCreateTexture; private int realWidth; private int realHeight; private Color[] buffer;
+    * Load(): quite a few changes/refactoring here -> investigate git blame to see why
+    * Update(): added if (readyToCreateTexture)
   * WorldViewportGump.cs
+    * added variable: public WorldViewport Viewport => _viewport;
+    * WorldViewportGump(): added //Upscale resize button on mobile
+    * Update(): using GameScene.MinimumViewportWidth and GameScene.MinimumViewportHeight variables
+    * ResizeGameWindow(): using GameScene.MinimumViewportWidth and GameScene.MinimumViewportHeight variables
 * ClassicUO/src/Game/UI/Gumps/CharCreation/
-  * NONE
+  * **NONE**
 * ClassicUO/src/Game/UI/Gumps/Login/
   * LoginGump.cs
 * ClassicUO/src/Input/
