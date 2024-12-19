@@ -183,28 +183,41 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * **NONE**
 * ClassicUO/src/IO/
   * UOFile.cs
+    * Dispose(): sets _accessor and _file to null
   * UOFileLoader.cs
+    * GetTexture(): adds optional keepData parameter
   * UOFileManager.cs
+    * GetUOFilePath(): adds fix for iOS for file case sensitivity
+    * Load(): comments out .Loads() and runs them one by one instead of loop
+      * look up git blame to see why
 * ClassicUO/src/IO/Audio/
   * Sound.cs
+    * adds variable: protected virtual uint DistortionFix => 0;
+    * Play(): adds distortion fix
+    * Stop(): sets volume to 0.0f
   * UOMusic.cs
+    * Update(): commented out OnBufferNeeded();
+      * look up git blame to see why
+    * OnBufferNeeded(): commented while loop
   * UOSound.cs
+    * adds variable: protected override uint DistortionFix => 500;
+      * doesn't appear to be used - can probably remove and symlink file
 * ClassicUO/src/IO/Audio/MP3Sharp
-  * NONE
+  * **NONE**
 * ClassicUO/src/IO/Audio/MP3Sharp/Decoding/
-  * NONE
+  * **NONE**
 * ClassicUO/src/IO/Audio/MP3Sharp/Decoding/Decoders/
-  * NONE
+  * **NONE**
 * ClassicUO/src/IO/Audio/MP3Sharp/Decoding/Decoders/LayerI/
-  * NONE
+  * **NONE**
 * ClassicUO/src/IO/Audio/MP3Sharp/Decoding/Decoders/LayerII/
-  * NONE
+  * **NONE**
 * ClassicUO/src/IO/Audio/MP3Sharp/Decoding/Decoders/LayerIII/
-  * NONE
+  * **NONE**
 * ClassicUO/src/IO/Audio/MP3Sharp/IO/
-  * NONE
+  * **NONE**
 * ClassicUO/src/IO/Audio/MP3Sharp/Support/
-  * NONE
+  * **NONE**
 * ClassicUO/src/IO/Resources/
   * AnimationsLoader.cs
   * AnimDataLoader.cs
