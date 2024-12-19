@@ -116,12 +116,20 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
     * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
     * Contains(): added PixelCheck to parameters: if (texture.Contains(x, y, PixelCheck)) and if (texture.Contains(x - 5, y - 5, PixelCheck))
   * Line.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * NiceButton.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * ResizePic.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * StaticPic.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * StbTextBox.cs
+    * added using ClassicUO.Game.UI.Gumps.Login;
+    * OnMouseDown(): //NOTE: Show touchscreen keyboard when abstract text box is selected
   * TextureControl.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * WorldViewport.cs
+    * Draw(): commented out if (_scene.UseAltLights) and else if (_scene.UseLights)
 * ClassicUO/src/Game/UI/Gumps/
   * BuffGump.cs
   * Gump.cs
@@ -196,6 +204,7 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * ShaderHueTranslator.cs
     * class renamed internal static class ShaderHueTranslator vs internal static class ShaderHuesTraslator. **Revert back and symlink the file**
     * cascade effect: **revert rename in other files and symlink them if that's the only change**
+    * the name is fixed later in ClassicUO git history, so it'll eventually be fixed again
   * SpriteFont.cs
   * Texture2DCache.CS
   * UOTexture.cs
