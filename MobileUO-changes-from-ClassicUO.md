@@ -220,18 +220,41 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * **NONE**
 * ClassicUO/src/IO/Resources/
   * AnimationsLoader.cs
+    * ClearResources(): a lot of changes/refactor of logic
   * AnimDataLoader.cs
+    * adds ClearResources(); override
   * ArtLoader.cs
+    * GetTexture(): adds keepData parameter
+    * ClearResources(): adds dispose/nulling
   * FontsLoader.cs
+    * adds ClearResources(); override
   * GumpsLoader.cs
+    * GetTexture(): adds keepData parameter
+    * adds ClearResources(); override
   * HuesLoader.cs
+    * adds ClearResources(); override
   * LightsLoader.cs
+    * GetTexture(): adds keepData parameter
+    * adds ClearResources(); override
   * MapLoader.cs
+    * adds ClearResources(); override
   * MultiLoader.cs
+    * adds ClearResources(); override
   * MultiMapLoader.cs
+    * adds ClearResources(); override
   * ProfessionLoader.cs
+    * adds ClearResources(); override
   * SkillsLoader.cs
+    * adds ClearResources(); override
   * SoundsLoader.cs
+    * Load(): recursively gets mp3 music files
+    * adds variable: private static byte[] _SilenceArr = new byte[22050];//this will create a silence of 0.5 sec
+    * TryGetSound(): adds _SilenceArr to music array
+    * TryParseConfigLine():
+      * adds musicFileList parameter
+      * uses GetTrueFileName() function - // check if name exists as file, ignoring case since UO isn't consistent with file case (necessary for *nix) // also, not every filename in Config.txt has a file extension, so let's strip it out just in case.
+    * adds GetTrueFileName() function
+    * ClearResources(): adds dispose/nulling
   * SpeechesLoader.cs
   * TexmapsLoader.cs
   * TileDataLoader.cs
