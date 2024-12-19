@@ -14,7 +14,7 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
     * public static void Dispose() function added
   * GameCursor.cs
     * GameCursor(): commented out  if (pixels != null && pixels.Length != 0) block
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
     * public void Dispose() function added
   * World.cs
     * Clear(): Land.Dispose(); call added
@@ -22,26 +22,26 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * **NONE**
 * ClassicUO/src/Game/GameObjects/
   * DragEffect.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * Land.cs
     * **No changes except white spaces. Convert to symlink**
 * ClassicUO/src/Game/GameObjects/Views/
   * AnimatedEffectView.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * ItemView.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * LightningEffectView.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * MobileView.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * MovingEffectView.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * MultiView.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * StaticView.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * TileView.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
 * ClassicUO/src/Game/Managers/
   * AnimatedStaticsManager.cs
     * Process(): added if logic: if (offset < info->FrameCount && o.index + 0x4000 < static_data.Length)
@@ -68,23 +68,53 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
     * DrawWorld(): 
       * //NOTE: This extra Clear is important, otherwise hall-of-mirrors effects can happen in areas which are not drawn, such as black tiles surrounding caves
       * Commented out // DrawLights(batcher);
-    * DrawLights(): ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
+    * DrawLights(): ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * LoginScene.cs
     * Unload(): //NOTE: We force the login socket to disconnect in case it hasn't already been disposed
 * ClassicUO/src/Game/UI/
   * Tooltip.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
 * ClassicUO/src/Game/UI/Controls/
   * AlphaBlendControl.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * Button.cs
+    * Added variables for enlarging buttons: private bool enlarged; and private const int smallButtonThreshold = 12;
+    * added function: ToggleSize()
+    * ButtonGraphicNormal(): added if (_textures[NORMAL] == null) return;
+    * ButtonGraphicPressed(): added if (_textures[NORMAL] == null) return;
+    * ButtonGraphicOver(): added if (_textures[NORMAL] == null) return;
+    * Update(): added //NOTE: Added for enlarging small buttons in MobileUO ToggleSize(UserPreferences.EnlargeSmallButtons.CurrentValue == (int) PreferenceEnums.EnlargeSmallButtons.On);
   * ButtonTileArt.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * Checkbox.cs
+    * Added for Assistant:  public ushort Hue
   * Control.cs
+    * Added variables protected const int MOBILE_CLOSE_BUTTON_ID = -9999; and public Control ControlToForwardMouseEventsTo;
+    * Clear():  //NOTE: Prevent mobile close buttons from being disposed
+    * InvokeMouseDown(): ControlToForwardMouseEventsTo?.InvokeMouseDown(position, button);
+    * InvokeMouseUp(): ControlToForwardMouseEventsTo?.InvokeMouseUp(position, button);
+    * InvokeMouseCloseGumpWithRClick(): ControlToForwardMouseEventsTo?.InvokeMouseCloseGumpWithRClick();
+    * InvokeMouseOver(): ControlToForwardMouseEventsTo?.InvokeMouseOver(position);
+    * InvokeMouseEnter(): ControlToForwardMouseEventsTo?.InvokeMouseEnter(position);
+    * InvokeMouseExit(): ControlToForwardMouseEventsTo?.InvokeMouseExit(position);
+    * InvokeMouseDoubleClick(): ControlToForwardMouseEventsTo?.InvokeMouseDoubleClick(position, button);
+    * InvokeMouseWheel(): ControlToForwardMouseEventsTo?.InvokeMouseWheel(delta);
+    * OnButtonClick(): //NOTE: Mobile close button functionality
+    * Added function: public bool IsMobileCloseButton()
   * GumpPic.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * GumpPicTiled.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * GumpPicWithWidth.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * HitBox.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
   * HtmlControl.cs
+    * **No changes except white spaces. Convert to symlink**
   * ItemGump.cs
+    * Added variable: public static bool PixelCheck = false;
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * Contains(): added PixelCheck to parameters: if (texture.Contains(x, y, PixelCheck)) and if (texture.Contains(x - 5, y - 5, PixelCheck))
   * Line.cs
   * NiceButton.cs
   * ResizePic.cs
