@@ -57,7 +57,20 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * **NONE**
 * ClassicUO/src/Game/Scenes/
   * GameScene.cs
+    * Added viewport variables: public static int MinimumViewportWidth = 200; and public static int MinimumViewportHeight = 300;
+    * Added joystick variables: public Vector2 JoystickInput; and public float JoystickRunThreshold;
+    * Load(): use new MinimumViewportWidth and MinimumViewportHeight variables 
+    * Unload(): added dispose for CircleOfTransparency.Dispose();
+    * Update(): 
+      * Commented out if block: if (UnityEngine.Application.isMobilePlatform == false || UserPreferences.UseMouseOnMobile.CurrentValue == 1)
+      * Added joystick if block: if (JoystickInput != Vector2.Zero && UserPreferences.JoystickCancelsFollow.CurrentValue == (int) PreferenceEnums.JoystickCancelsFollow.On)
+    * Draw(): //Revert scaling during game scene drawing
+    * DrawWorld(): 
+      * //NOTE: This extra Clear is important, otherwise hall-of-mirrors effects can happen in areas which are not drawn, such as black tiles surrounding caves
+      * Commented out // DrawLights(batcher);
+    * DrawLights(): ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector?
   * LoginScene.cs
+    * Unload(): //NOTE: We force the login socket to disconnect in case it hasn't already been disposed
 * ClassicUO/src/Game/UI/
   * Tooltip.cs
 * ClassicUO/src/Game/UI/Controls/
