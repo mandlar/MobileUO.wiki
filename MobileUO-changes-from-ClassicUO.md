@@ -256,8 +256,12 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
     * adds GetTrueFileName() function
     * ClearResources(): adds dispose/nulling
   * SpeechesLoader.cs
+    * adds ClearResources(); override
   * TexmapsLoader.cs
+    * GetTexture(): adds keepData parameter
+    * adds ClearResources(); override
   * TileDataLoader.cs
+    * adds ClearResources(); override 
 * ClassicUO/src/Network/
   * PackerHandlers.cs
   * Plugin.cs
