@@ -15,9 +15,9 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * GameCursor.cs
     * `GameCursor()`: commented out `if (pixels != null && pixels.Length != 0)` block
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
-    * public void Dispose() function added
+    * `public void Dispose() function` added
   * World.cs
-    * Clear(): Land.Dispose(); call added
+    * `Clear()`: `Land.Dispose();` call added
 * ClassicUO/src/Game/Data/
   * **NONE**
 * ClassicUO/src/Game/GameObjects/
@@ -44,33 +44,33 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
 * ClassicUO/src/Game/Managers/
   * AnimatedStaticsManager.cs
-    * Process(): added if logic: if (offset < info->FrameCount && o.index + 0x4000 < static_data.Length)
+    * `Process()`: added if logic: i`f (offset < info->FrameCount && o.index + 0x4000 < static_data.Length)`
   * AudioManager.cs
-    * StopMusic(): added logic to stop sounds, see block below //NOTE: Also discard sounds
+    * `StopMusic()`: added logic to stop sounds, see block below `//NOTE: Also discard sounds`
   * AuraManager.cs
-    * public static void Dispose() function added
+    * `public static void Dispose()` function added
   * UIManager.cs
-    * Clear(): added logic to clear - Gumps.Clear(); and for loop on _mouseDownControls to null them
-    * public static void Dispose() function added
-    * public static Control GetMouseOverControl(Point position) vs private static Control GetMouseOverControl(Point position)
+    * `Clear()`: added logic to clear - `Gumps.Clear();` and for loop on `_mouseDownControls `to null them
+    * `public static void Dispose() `function added
+    * `public static Control GetMouseOverControl(Point position)` vs `private static Control GetMouseOverControl(Point position)`
 * ClassicUO/src/Game/Map/
   * **NONE**
 * ClassicUO/src/Game/Scenes/
   * GameScene.cs
-    * Added viewport variables: public static int MinimumViewportWidth = 200; and public static int MinimumViewportHeight = 300;
-    * Added joystick variables: public Vector2 JoystickInput; and public float JoystickRunThreshold;
-    * Load(): use new MinimumViewportWidth and MinimumViewportHeight variables 
-    * Unload(): added dispose for CircleOfTransparency.Dispose();
-    * Update(): 
-      * Commented out if block: if (UnityEngine.Application.isMobilePlatform == false || UserPreferences.UseMouseOnMobile.CurrentValue == 1)
-      * Added joystick if block: if (JoystickInput != Vector2.Zero && UserPreferences.JoystickCancelsFollow.CurrentValue == (int) PreferenceEnums.JoystickCancelsFollow.On)
-    * Draw(): //Revert scaling during game scene drawing
-    * DrawWorld(): 
-      * //NOTE: This extra Clear is important, otherwise hall-of-mirrors effects can happen in areas which are not drawn, such as black tiles surrounding caves
-      * Commented out // DrawLights(batcher);
-    * DrawLights(): `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
+    * Added viewport variables: `public static int MinimumViewportWidth = 200;` and `public static int MinimumViewportHeight = 300;`
+    * Added joystick variables: `public Vector2 JoystickInput;` and `public float JoystickRunThreshold;`
+    * `Load()`: use new `MinimumViewportWidth` and `MinimumViewportHeight` variables 
+    * `Unload()`: added dispose for `CircleOfTransparency.Dispose();`
+    * `Update()`: 
+      * Commented out if block: `if (UnityEngine.Application.isMobilePlatform == false || UserPreferences.UseMouseOnMobile.CurrentValue == 1)`
+      * Added joystick if block: `if (JoystickInput != Vector2.Zero && UserPreferences.JoystickCancelsFollow.CurrentValue == (int) PreferenceEnums.JoystickCancelsFollow.On)`
+    * `Draw()`: `//Revert scaling during game scene drawing`
+    * `DrawWorld()`: 
+      * `//NOTE: This extra Clear is important, otherwise hall-of-mirrors effects can happen in areas which are not drawn, such as black tiles surrounding caves`
+      * Commented out `// DrawLights(batcher);`
+    * `DrawLights()`: `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * LoginScene.cs
-    * Unload(): //NOTE: We force the login socket to disconnect in case it hasn't already been disposed
+    * `Unload()`:` //NOTE: We force the login socket to disconnect in case it hasn't already been disposed`
 * ClassicUO/src/Game/UI/
   * Tooltip.cs
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
@@ -78,29 +78,29 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * AlphaBlendControl.cs
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * Button.cs
-    * Added variables for enlarging buttons: private bool enlarged; and private const int smallButtonThreshold = 12;
-    * added function: ToggleSize()
-    * ButtonGraphicNormal(): added if (_textures[NORMAL] == null) return;
-    * ButtonGraphicPressed(): added if (_textures[NORMAL] == null) return;
-    * ButtonGraphicOver(): added if (_textures[NORMAL] == null) return;
-    * Update(): added //NOTE: Added for enlarging small buttons in MobileUO ToggleSize(UserPreferences.EnlargeSmallButtons.CurrentValue == (int) PreferenceEnums.EnlargeSmallButtons.On);
+    * Added variables for enlarging buttons: `private bool enlarged;` and `private const int smallButtonThreshold = 12;`
+    * added function: `ToggleSize()`
+    * `ButtonGraphicNormal()`: added `if (_textures[NORMAL] == null) return;`
+    * `ButtonGraphicPressed()`: added `if (_textures[NORMAL] == null) return;`
+    * `ButtonGraphicOver()`: added `if (_textures[NORMAL] == null) return;`
+    * `Update()`: added `//NOTE: Added for enlarging small buttons in MobileUO ToggleSize(UserPreferences.EnlargeSmallButtons.CurrentValue == (int) PreferenceEnums.EnlargeSmallButtons.On);`
   * ButtonTileArt.cs
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * Checkbox.cs
-    * Added for Assistant:  public ushort Hue
+    * Added for Assistant:  `public ushort Hue`
   * Control.cs
-    * Added variables protected const int MOBILE_CLOSE_BUTTON_ID = -9999; and public Control ControlToForwardMouseEventsTo;
-    * Clear():  //NOTE: Prevent mobile close buttons from being disposed
-    * InvokeMouseDown(): ControlToForwardMouseEventsTo?.InvokeMouseDown(position, button);
-    * InvokeMouseUp(): ControlToForwardMouseEventsTo?.InvokeMouseUp(position, button);
-    * InvokeMouseCloseGumpWithRClick(): ControlToForwardMouseEventsTo?.InvokeMouseCloseGumpWithRClick();
-    * InvokeMouseOver(): ControlToForwardMouseEventsTo?.InvokeMouseOver(position);
-    * InvokeMouseEnter(): ControlToForwardMouseEventsTo?.InvokeMouseEnter(position);
-    * InvokeMouseExit(): ControlToForwardMouseEventsTo?.InvokeMouseExit(position);
-    * InvokeMouseDoubleClick(): ControlToForwardMouseEventsTo?.InvokeMouseDoubleClick(position, button);
-    * InvokeMouseWheel(): ControlToForwardMouseEventsTo?.InvokeMouseWheel(delta);
-    * OnButtonClick(): //NOTE: Mobile close button functionality
-    * Added function: public bool IsMobileCloseButton()
+    * Added variables `protected const int MOBILE_CLOSE_BUTTON_ID = -9999;` and `public Control ControlToForwardMouseEventsTo;`
+    * `Clear()`:  `//NOTE: Prevent mobile close buttons from being disposed`
+    * `InvokeMouseDown()`: `ControlToForwardMouseEventsTo?.InvokeMouseDown(position, button);`
+    * `InvokeMouseUp()`: `ControlToForwardMouseEventsTo?.InvokeMouseUp(position, button);`
+    * `InvokeMouseCloseGumpWithRClick()`: `ControlToForwardMouseEventsTo?.InvokeMouseCloseGumpWithRClick();`
+    * `InvokeMouseOver()`: `ControlToForwardMouseEventsTo?.InvokeMouseOver(position);`
+    * `InvokeMouseEnter()`: `ControlToForwardMouseEventsTo?.InvokeMouseEnter(position);`
+    * `InvokeMouseExit()`: `ControlToForwardMouseEventsTo?.InvokeMouseExit(position);`
+    * `InvokeMouseDoubleClick()`: `ControlToForwardMouseEventsTo?.InvokeMouseDoubleClick(position, button);`
+    * `InvokeMouseWheel()`: `ControlToForwardMouseEventsTo?.InvokeMouseWheel(delta);`
+    * `OnButtonClick()`: `//NOTE: Mobile close button functionality`
+    * Added function: `public bool IsMobileCloseButton()`
   * GumpPic.cs
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * GumpPicTiled.cs
@@ -112,9 +112,9 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * HtmlControl.cs
     * **No changes except white spaces. Convert to symlink**
   * ItemGump.cs
-    * Added variable: public static bool PixelCheck = false;
+    * Added variable: `public static bool PixelCheck = false;`
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
-    * Contains(): added PixelCheck to parameters: if (texture.Contains(x, y, PixelCheck)) and if (texture.Contains(x - 5, y - 5, PixelCheck))
+    * `Contains()`: added `PixelCheck` to parameters: `if (texture.Contains(x, y, PixelCheck)) and if (texture.Contains(x - 5, y - 5, PixelCheck))`
   * Line.cs
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * NiceButton.cs
@@ -124,20 +124,20 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * StaticPic.cs
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * StbTextBox.cs
-    * added using ClassicUO.Game.UI.Gumps.Login;
-    * OnMouseDown(): //NOTE: Show touchscreen keyboard when abstract text box is selected
+    * added `using ClassicUO.Game.UI.Gumps.Login;`
+    * `OnMouseDown()`: `//NOTE: Show touchscreen keyboard when abstract text box is selected`
   * TextureControl.cs
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * WorldViewport.cs
-    * Draw(): commented out if (_scene.UseAltLights) and else if (_scene.UseLights)
+    * `Draw()`: commented out `if (_scene.UseAltLights)` and `else if (_scene.UseLights)`
 * ClassicUO/src/Game/UI/Gumps/
   * BuffGump.cs
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * Gump.cs
-    * Added enums:  GT_ASSISTANTMACROBUTTON, GT_ASSISTANTHOTKEYBUTTON
-    * Added variables:  private Button closeButton; and public static bool CloseButtonsEnabled;
-    * added functions for making sure close button is always on top: OnChildAdded(), InitCloseButton(), UpdateCloseButton()
-    * Dispose(): added close button dispose if (closeButton != null && closeButton.IsDisposed == false)
+    * Added enums:  `GT_ASSISTANTMACROBUTTON`, `GT_ASSISTANTHOTKEYBUTTON`
+    * Added variables:  `private Button closeButton;` and `public static bool CloseButtonsEnabled;`
+    * added functions for making sure close button is always on top: `OnChildAdded()`, `InitCloseButton()`, `UpdateCloseButton()`
+    * `Dispose()`: added close button dispose `if (closeButton != null && closeButton.IsDisposed == false)`
   * HealthBarGump.cs
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * InfoBarGump.cs
@@ -145,50 +145,50 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * MiniMapGump.cs
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * ModernBookGump.cs
-    * OnMouseDown(): //NOTE: Show touchscreen keyboard when abstract text box is selected
+    * `OnMouseDown()`: `//NOTE: Show touchscreen keyboard when abstract text box is selected`
   * PaperdollGump.cs
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * ResizableGump.cs
-    * ResizableGump(): //Upscale resize button on mobile
+    * `ResizableGump()`: `//Upscale resize button on mobile`
   * ShopGump.cs
-    * GenerateVirtualTextures(): added parameter keepData true to GumpsLoader.Instance.GetTexture()
+    * `GenerateVirtualTextures()`: added parameter `keepData = true` to `GumpsLoader.Instance.GetTexture()`
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * SystemChatControl.cs
-    * Dispose(): added foreach (var chatLineTime in _textEntries) to destroy them
+    * `Dispose()`: added `foreach (var chatLineTime in _textEntries)` to destroy them
   * WorldMapGump.cs
-    * added variables: private bool readyToCreateTexture; private int realWidth; private int realHeight; private Color[] buffer;
-    * Load(): quite a few changes/refactoring here -> investigate git blame to see why
-    * Update(): added if (readyToCreateTexture)
+    * added variables: `private bool readyToCreateTexture;` `private int realWidth;` `private int realHeight;` `private Color[] buffer;`
+    * `Load()`: quite a few changes/refactoring here -> investigate git blame to see why
+    * `Update()`: added `if (readyToCreateTexture)`
   * WorldViewportGump.cs
-    * added variable: public WorldViewport Viewport => _viewport;
-    * WorldViewportGump(): added //Upscale resize button on mobile
-    * Update(): using GameScene.MinimumViewportWidth and GameScene.MinimumViewportHeight variables
-    * ResizeGameWindow(): using GameScene.MinimumViewportWidth and GameScene.MinimumViewportHeight variables
+    * added variable: `public WorldViewport Viewport => _viewport;`
+    * `WorldViewportGump()`: added `//Upscale resize button on mobile`
+    * `Update()`: using `GameScene.MinimumViewportWidth` and `GameScene.MinimumViewportHeight` variables
+    * `ResizeGameWindow()`: using `GameScene.MinimumViewportWidth` and `GameScene.MinimumViewportHeight` variables
 * ClassicUO/src/Game/UI/Gumps/CharCreation/
   * **NONE**
 * ClassicUO/src/Game/UI/Gumps/Login/
   * LoginGump.cs
-    * LoginGump(): 
-      * //Upscale arrow button on mobile
-      * Commented out HtmlControls for PayPal donate / Patreon
-  * Added UpscaleNextArrow() function
-  * Update(): //Setting ButtonGraphicNormal resets the button's Width and Height so we need to apply the upscaling again
-  * public class PasswordStbTextBox : StbTextBox vs private class PasswordStbTextBox : StbTextBox
-  * public enum Buttons vs private enum Buttons
+    * `LoginGump()`: 
+      * `//Upscale arrow button on mobile`
+      * Commented out `HtmlControls` for PayPal donate / Patreon
+  * Added `UpscaleNextArrow()` function
+  * `Update()`: `//Setting ButtonGraphicNormal resets the button's Width and Height so we need to apply the upscaling again`
+  * `public class PasswordStbTextBox : StbTextBox` vs `private class PasswordStbTextBox : StbTextBox`
+  * `public enum Buttons` vs `private enum Buttons`
 * ClassicUO/src/Input/
   * Keyboard.cs
-    * added private to setters for Alt, Shift and Ctrl variables
+    * added private to setters for `Alt`, `Shift` and `Ctrl` variables
       * look up git blame to see why
 * ClassicUO/src/Interfaces/
   * **NONE**
 * ClassicUO/src/IO/
   * UOFile.cs
-    * Dispose(): sets _accessor and _file to null
+    * `Dispose()`: sets `_accessor` and `_file` to null
   * UOFileLoader.cs
-    * GetTexture(): adds optional keepData parameter
+    * `GetTexture()`: adds optional `keepData` parameter
   * UOFileManager.cs
-    * GetUOFilePath(): adds fix for iOS for file case sensitivity
-    * Load(): comments out .Loads() and runs them one by one instead of loop
+    * `GetUOFilePath()`: adds fix for iOS for file case sensitivity
+    * `Load()`: comments out `.Loads() `and runs them one by one instead of loop
       * look up git blame to see why
 * ClassicUO/src/IO/Audio/
   * Sound.cs
