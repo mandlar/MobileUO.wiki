@@ -291,14 +291,22 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * SpriteFont.cs
     * Create(): logic to load resource via Unity var bytes = UnityEngine.Resources.Load<UnityEngine.TextAsset>(name).bytes;
   * Texture2DCache.CS
+    * Adds Dispose() function
   * UOTexture.cs
+    * PushData(): adds keeptData optional parameter
+    * Contains(): logic changes for getting from Unity
+    * adds function GetDataAtPos(); //Used for Contains checks in texture using Unity's own texture data, instead of keeping a copy of the data in _data field
   * XBREffect.cs
+    * public Vector2 _vectorSize; made public from private
+    * XBREffect(): comments out // _textureSizeParam = Parameters["textureSize"];
+    * SetSize(): comments out // _textureSizeParam.SetValue(_vectorSize);
 * ClassicUO/src/Renderer/fonts/
-  * NONE
+  * **NONE**
 * ClassicUO/src/shaders/
-  * NONE
+  * **NONE**
 * ClassicUO/src/Utility/
   * Exstentions.cs
+    * 
   * QueuedPool.cs
   * UnsafeMemoryManager.cs
   * ZLib.cs
