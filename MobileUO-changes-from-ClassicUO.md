@@ -271,16 +271,25 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
     * adds LoadInternalAssistant() function
     * Load(): comments out desktop loading, adds internal assistant
 * ClassicUO/src/Network/Encryption/
-  * NONE
+  * **NONE**
 * ClassicUO/src/Renderer/
   * Batcher2D.cs
+    * UltimaBatcher2D vs UltimaBatcher2D_Unused
+      * Replaced by UnityBatcher.cs's UltimaBatcher2D?
+    * ShaderHueTranslator.SHADER_SHADOWvs ShaderHuesTraslator.SHADER_SHADOW
+    * StandardEffect() commented out
+    * GetResource() return new byte[1]; (used by no longer used UltimaBatcher2D)
   * Fonts.cs
+    * removes "ClassicUO.Renderer.fonts." and ".xnb" from fonts
   * RenderedText.cs
+    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * Adds Dispose() function
   * ShaderHueTranslator.cs
     * class renamed internal static class ShaderHueTranslator vs internal static class ShaderHuesTraslator. **Revert back and symlink the file**
     * cascade effect: **revert rename in other files and symlink them if that's the only change**
     * the name is fixed later in ClassicUO git history, so it'll eventually be fixed again
   * SpriteFont.cs
+    * Create(): logic to load resource via Unity var bytes = UnityEngine.Resources.Load<UnityEngine.TextAsset>(name).bytes;
   * Texture2DCache.CS
   * UOTexture.cs
   * XBREffect.cs
