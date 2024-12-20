@@ -30,7 +30,7 @@ Analyzed: 2024-12-20
   * DragEffect.cs
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * Land.cs
-    * **No changes except white spaces. Convert to symlink**
+    * `public static void Dispose() function` added
 * ClassicUO/src/Game/GameObjects/Views/
   * AnimatedEffectView.cs
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
