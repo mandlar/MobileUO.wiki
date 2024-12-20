@@ -177,7 +177,7 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * `public enum Buttons` vs `private enum Buttons`
 * ClassicUO/src/Input/
   * Keyboard.cs
-    * added private to setters for `Alt`, `Shift` and `Ctrl` variables
+    * added `private` to setters for `Alt`, `Shift` and `Ctrl` variables
       * look up git blame to see why
 * ClassicUO/src/Interfaces/
   * **NONE**
@@ -194,7 +194,7 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * Sound.cs
     * adds variable: `protected virtual uint DistortionFix => 0;`
     * `Play()`: adds distortion fix
-    * `Stop()`: sets volume to 0.0f
+    * `Stop()`: sets volume to `0.0f`
   * UOMusic.cs
     * `Update()`: commented out `OnBufferNeeded();`
       * look up git blame to see why
