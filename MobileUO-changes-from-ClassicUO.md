@@ -1,5 +1,9 @@
 Modified files inside of MobileUO from ClassicUO base. These are all the files that are NOT symlinked.
 
+MobileUO version: https://github.com/VoxelBoy/MobileUO/tree/37908e969efaabf453da6b88c78c9e5414e889b8
+ClassicUO version: https://github.com/ClassicUO/ClassicUO/tree/303c2ae699ca02caa6b09fbe5fbcb0c92f8bbd68
+Analyzed: 2024-12-20
+
 * ClassicUO/src/Configuration/
   * Profile.cs
     * `public bool UseXBR { get; set; } = false;` from true
