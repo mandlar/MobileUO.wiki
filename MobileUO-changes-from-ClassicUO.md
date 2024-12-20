@@ -192,15 +192,15 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
       * look up git blame to see why
 * ClassicUO/src/IO/Audio/
   * Sound.cs
-    * adds variable: protected virtual uint DistortionFix => 0;
-    * Play(): adds distortion fix
-    * Stop(): sets volume to 0.0f
+    * adds variable: `protected virtual uint DistortionFix => 0;`
+    * `Play()`: adds distortion fix
+    * `Stop()`: sets volume to 0.0f
   * UOMusic.cs
-    * Update(): commented out OnBufferNeeded();
+    * `Update()`: commented out `OnBufferNeeded();`
       * look up git blame to see why
-    * OnBufferNeeded(): commented while loop
+    * `OnBufferNeeded()`: commented while loop
   * UOSound.cs
-    * adds variable: protected override uint DistortionFix => 500;
+    * adds variable: `protected override uint DistortionFix => 500;`
       * doesn't appear to be used - can probably remove and symlink file
 * ClassicUO/src/IO/Audio/MP3Sharp
   * **NONE**
@@ -220,103 +220,103 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * **NONE**
 * ClassicUO/src/IO/Resources/
   * AnimationsLoader.cs
-    * ClearResources(): a lot of changes/refactor of logic
+    * `ClearResources()`: a lot of changes/refactor of logic
   * AnimDataLoader.cs
-    * adds ClearResources(); override
+    * adds `ClearResources();` override
   * ArtLoader.cs
-    * GetTexture(): adds keepData parameter
-    * ClearResources(): adds dispose/nulling
+    * `GetTexture()`: adds `keepData` parameter
+    * `ClearResources()`: adds dispose/nulling
   * FontsLoader.cs
-    * adds ClearResources(); override
+    * adds `ClearResources();` override
   * GumpsLoader.cs
-    * GetTexture(): adds keepData parameter
-    * adds ClearResources(); override
+    * `GetTexture()`: adds `keepData` parameter
+    * adds `ClearResources();` override
   * HuesLoader.cs
-    * adds ClearResources(); override
+    * adds `ClearResources();` override
   * LightsLoader.cs
-    * GetTexture(): adds keepData parameter
-    * adds ClearResources(); override
+    * `GetTexture()`: adds `keepData` parameter
+    * adds `ClearResources();` override
   * MapLoader.cs
-    * adds ClearResources(); override
+    * adds `ClearResources();` override
   * MultiLoader.cs
-    * adds ClearResources(); override
+    * adds `ClearResources();` override
   * MultiMapLoader.cs
-    * adds ClearResources(); override
+    * adds `ClearResources();` override
   * ProfessionLoader.cs
-    * adds ClearResources(); override
+    * adds `ClearResources();` override
   * SkillsLoader.cs
-    * adds ClearResources(); override
+    * adds `ClearResources();` override
   * SoundsLoader.cs
-    * Load(): recursively gets mp3 music files
-    * adds variable: private static byte[] _SilenceArr = new byte[22050];//this will create a silence of 0.5 sec
-    * TryGetSound(): adds _SilenceArr to music array
-    * TryParseConfigLine():
-      * adds musicFileList parameter
-      * uses GetTrueFileName() function - // check if name exists as file, ignoring case since UO isn't consistent with file case (necessary for *nix) // also, not every filename in Config.txt has a file extension, so let's strip it out just in case.
-    * adds GetTrueFileName() function
-    * ClearResources(): adds dispose/nulling
+    * `Load()`: recursively gets mp3 music files
+    * adds variable: `private static byte[] _SilenceArr = new byte[22050];//this will create a silence of 0.5 sec`
+    * `TryGetSound()`: adds `_SilenceArr` to music array
+    * T`ryParseConfigLine()`:
+      * adds `musicFileList` parameter
+      * uses `GetTrueFileName()` function - `// check if name exists as file, ignoring case since UO isn't consistent with file case (necessary for *nix) // also, not every filename in Config.txt has a file extension, so let's strip it out just in case.`
+    * adds `GetTrueFileName()` function
+    * `ClearResources()`: adds dispose/nulling
   * SpeechesLoader.cs
-    * adds ClearResources(); override
+    * adds `ClearResources();` override
   * TexmapsLoader.cs
-    * GetTexture(): adds keepData parameter
-    * adds ClearResources(); override
+    * `GetTexture()`: adds `keepData` parameter
+    * adds `ClearResources();` override
   * TileDataLoader.cs
-    * adds ClearResources(); override 
+    * adds `ClearResources();` override 
 * ClassicUO/src/Network/
   * PackerHandlers.cs
-    * OpenUrl(): adds if (UnityEngine.Application.isMobilePlatform) block
+    * `OpenUrl()`: adds `if (UnityEngine.Application.isMobilePlatform)` block
   * Plugin.cs
-    * adds variable: private const string hardcodedInternalAssistantPath = "internal_assistant";
-    * removes [MarshalAs(UnmanagedType.FunctionPtr)] from variables
-    * adds LoadInternalAssistant() function
-    * Load(): comments out desktop loading, adds internal assistant
+    * adds variable: `private const string hardcodedInternalAssistantPath = "internal_assistant";`
+    * removes `[MarshalAs(UnmanagedType.FunctionPtr)]` from variables
+    * adds `LoadInternalAssistant()` function
+    * `Load()`: comments out desktop loading, adds internal assistant
 * ClassicUO/src/Network/Encryption/
   * **NONE**
 * ClassicUO/src/Renderer/
   * Batcher2D.cs
-    * UltimaBatcher2D vs UltimaBatcher2D_Unused
-      * Replaced by UnityBatcher.cs's UltimaBatcher2D?
+    * `UltimaBatcher2D` vs `UltimaBatcher2D_Unused`
+      * Replaced by UnityBatcher.cs's `UltimaBatcher2D`?
     * `ShaderHueTranslator.SHADER_SHADOW` vs `ShaderHuesTraslator.SHADER_SHADOW`
-    * StandardEffect() commented out
-    * GetResource() return new byte[1]; (used by no longer used UltimaBatcher2D)
+    * `StandardEffect()` commented out
+    * `GetResource()` `return new byte[1];` (used by no longer used `UltimaBatcher2D`)
   * Fonts.cs
-    * removes "ClassicUO.Renderer.fonts." and ".xnb" from fonts
+    * removes `"ClassicUO.Renderer.fonts."` and `".xnb"` from fonts
   * RenderedText.cs
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
-    * Adds Dispose() function
+    * Adds `Dispose()` function
   * ShaderHueTranslator.cs
-    * class renamed internal static class ShaderHueTranslator vs internal static class ShaderHuesTraslator. **Revert back and symlink the file**
+    * class renamed `internal static class ShaderHueTranslator` vs `internal static class ShaderHuesTraslator`. **Revert back and symlink the file**
     * cascade effect: **revert rename in other files and symlink them if that's the only change**
     * the name is fixed later in ClassicUO git history, so it'll eventually be fixed again
   * SpriteFont.cs
-    * Create(): logic to load resource via Unity var bytes = UnityEngine.Resources.Load<UnityEngine.TextAsset>(name).bytes;
+    * `Create()`: logic to load resource via Unity `var bytes = UnityEngine.Resources.Load<UnityEngine.TextAsset>(name).bytes;`
   * Texture2DCache.CS
-    * Adds Dispose() function
+    * Adds `Dispose()` function
   * UOTexture.cs
-    * PushData(): adds keeptData optional parameter
-    * Contains(): logic changes for getting from Unity
-    * adds function GetDataAtPos(); //Used for Contains checks in texture using Unity's own texture data, instead of keeping a copy of the data in _data field
+    * `PushData()`: adds keeptData optional parameter
+    * `Contains()`: logic changes for getting from Unity
+    * adds function `GetDataAtPos();` `//Used for Contains checks in texture using Unity's own texture data, instead of keeping a copy of the data in _data field`
   * XBREffect.cs
-    * public Vector2 _vectorSize; made public from private
-    * XBREffect(): comments out // _textureSizeParam = Parameters["textureSize"];
-    * SetSize(): comments out // _textureSizeParam.SetValue(_vectorSize);
+    * `public Vector2 _vectorSize;` made public from private
+    * `XBREffect()`: comments out `// _textureSizeParam = Parameters["textureSize"];`
+    * `SetSize()`: comments out `// _textureSizeParam.SetValue(_vectorSize);`
 * ClassicUO/src/Renderer/fonts/
   * **NONE**
 * ClassicUO/src/shaders/
   * **NONE**
 * ClassicUO/src/Utility/
   * Exstentions.cs
-    * ExtractToDirectory(): commented out //NOTE: Commented out because ZipArchive is not available in Unity's .NET version, it seems, and also not needed //NOTE: since this is only used by the Updater class
+    * `ExtractToDirectory()`: commented out `//NOTE: Commented out because ZipArchive is not available in Unity's .NET version, it seems, and also not needed //NOTE: since this is only used by the Updater class`
   * QueuedPool.cs
-    * public readonly Stack<T> _pool; made public from private
+    * `public readonly Stack<T> _pool;` made public from private
   * UnsafeMemoryManager.cs
-    * UnsafeMemoryManager(), AsPointer(), ToStruct(), As(), Reinterpret(), DoubleStruct() commented out
-    * ToStruct(): //NOTE: __makeref and TypedReference usage breaks IL2CPP compiler, use Marshal class instead return Marshal.PtrToStructure<T>(ptr);
-    * SizeOf(): //NOTE: __makeref and TypedReference usage breaks IL2CPP compiler, use Marshal class instead return Marshal.SizeOf<T>();
+    * `UnsafeMemoryManager()`, `AsPointer()`, `ToStruct()`, `As()`, `Reinterpret()`, `DoubleStruct()` commented out
+    * `ToStruct()`: `//NOTE: __makeref and TypedReference usage breaks IL2CPP compiler, use Marshal class instead return Marshal.PtrToStructure<T>(ptr);`
+    * `SizeOf()`: `//NOTE: __makeref and TypedReference usage breaks IL2CPP compiler, use Marshal class instead return Marshal.SizeOf<T>();`
   * ZLib.cs
-    * ZLib(): removes switch (SDL2.SDL.SDL_GetPlatform())
-    * class Compressor64 removed
-    * class CompressorUnix64 removed
+    * `ZLib()`: removes `switch (SDL2.SDL.SDL_GetPlatform())`
+    * class `Compressor64` removed
+    * class `CompressorUnix64` removed
 * ClassicUO/src/Utility/Collections/
   * **NONE**
 * ClassicUO/src/Utility/JSON/
