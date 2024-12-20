@@ -2,19 +2,19 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
 
 * ClassicUO/src/Configuration/
   * Profile.cs
-    * public bool UseXBR { get; set; } = false;
-    * ReadGumps(): GUMP_TYPE.GT_ASSISTANTMACROBUTTON and GUMP_TYPE.GT_ASSISTANTHOTKEYBUTTON
+    * `public bool UseXBR { get; set; } = false;` from true
+    * `ReadGumps()`: `GUMP_TYPE.GT_ASSISTANTMACROBUTTON` and `GUMP_TYPE.GT_ASSISTANTHOTKEYBUTTON` added to `switch (type)`
   * ProfileManager.cs
-    * public static System.Action ProfileLoaded;
-    * Load(): ProfileLoaded?.Invoke();
+    * adds variable `public static System.Action ProfileLoaded;`
+    * `Load()`: `ProfileLoaded?.Invoke();` added
   * Settings.cs
-    * [JsonProperty("internal_assistant")] public bool EnableInternalAssistant { get; set; } = true;
+    * adds variable `[JsonProperty("internal_assistant")] public bool EnableInternalAssistant { get; set; } = true;`
 * ClassicUO/src/Game/
   * CircleOfTransparency.cs
-    * public static void Dispose() function added
+    * `public static void Dispose() `function added
   * GameCursor.cs
-    * GameCursor(): commented out  if (pixels != null && pixels.Length != 0) block
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `GameCursor()`: commented out `if (pixels != null && pixels.Length != 0)` block
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
     * public void Dispose() function added
   * World.cs
     * Clear(): Land.Dispose(); call added
@@ -22,26 +22,26 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * **NONE**
 * ClassicUO/src/Game/GameObjects/
   * DragEffect.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * Land.cs
     * **No changes except white spaces. Convert to symlink**
 * ClassicUO/src/Game/GameObjects/Views/
   * AnimatedEffectView.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * ItemView.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * LightningEffectView.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * MobileView.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * MovingEffectView.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * MultiView.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * StaticView.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * TileView.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
 * ClassicUO/src/Game/Managers/
   * AnimatedStaticsManager.cs
     * Process(): added if logic: if (offset < info->FrameCount && o.index + 0x4000 < static_data.Length)
@@ -68,15 +68,15 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
     * DrawWorld(): 
       * //NOTE: This extra Clear is important, otherwise hall-of-mirrors effects can happen in areas which are not drawn, such as black tiles surrounding caves
       * Commented out // DrawLights(batcher);
-    * DrawLights(): ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * DrawLights(): `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * LoginScene.cs
     * Unload(): //NOTE: We force the login socket to disconnect in case it hasn't already been disposed
 * ClassicUO/src/Game/UI/
   * Tooltip.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
 * ClassicUO/src/Game/UI/Controls/
   * AlphaBlendControl.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * Button.cs
     * Added variables for enlarging buttons: private bool enlarged; and private const int smallButtonThreshold = 12;
     * added function: ToggleSize()
@@ -85,7 +85,7 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
     * ButtonGraphicOver(): added if (_textures[NORMAL] == null) return;
     * Update(): added //NOTE: Added for enlarging small buttons in MobileUO ToggleSize(UserPreferences.EnlargeSmallButtons.CurrentValue == (int) PreferenceEnums.EnlargeSmallButtons.On);
   * ButtonTileArt.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * Checkbox.cs
     * Added for Assistant:  public ushort Hue
   * Control.cs
@@ -102,57 +102,57 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
     * OnButtonClick(): //NOTE: Mobile close button functionality
     * Added function: public bool IsMobileCloseButton()
   * GumpPic.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * GumpPicTiled.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * GumpPicWithWidth.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * HitBox.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * HtmlControl.cs
     * **No changes except white spaces. Convert to symlink**
   * ItemGump.cs
     * Added variable: public static bool PixelCheck = false;
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
     * Contains(): added PixelCheck to parameters: if (texture.Contains(x, y, PixelCheck)) and if (texture.Contains(x - 5, y - 5, PixelCheck))
   * Line.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * NiceButton.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * ResizePic.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * StaticPic.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * StbTextBox.cs
     * added using ClassicUO.Game.UI.Gumps.Login;
     * OnMouseDown(): //NOTE: Show touchscreen keyboard when abstract text box is selected
   * TextureControl.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * WorldViewport.cs
     * Draw(): commented out if (_scene.UseAltLights) and else if (_scene.UseLights)
 * ClassicUO/src/Game/UI/Gumps/
   * BuffGump.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * Gump.cs
     * Added enums:  GT_ASSISTANTMACROBUTTON, GT_ASSISTANTHOTKEYBUTTON
     * Added variables:  private Button closeButton; and public static bool CloseButtonsEnabled;
     * added functions for making sure close button is always on top: OnChildAdded(), InitCloseButton(), UpdateCloseButton()
     * Dispose(): added close button dispose if (closeButton != null && closeButton.IsDisposed == false)
   * HealthBarGump.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * InfoBarGump.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * MiniMapGump.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * ModernBookGump.cs
     * OnMouseDown(): //NOTE: Show touchscreen keyboard when abstract text box is selected
   * PaperdollGump.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * ResizableGump.cs
     * ResizableGump(): //Upscale resize button on mobile
   * ShopGump.cs
     * GenerateVirtualTextures(): added parameter keepData true to GumpsLoader.Instance.GetTexture()
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * SystemChatControl.cs
     * Dispose(): added foreach (var chatLineTime in _textEntries) to destroy them
   * WorldMapGump.cs
@@ -276,13 +276,13 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * Batcher2D.cs
     * UltimaBatcher2D vs UltimaBatcher2D_Unused
       * Replaced by UnityBatcher.cs's UltimaBatcher2D?
-    * ShaderHueTranslator.SHADER_SHADOWvs ShaderHuesTraslator.SHADER_SHADOW
+    * `ShaderHueTranslator.SHADER_SHADOW` vs `ShaderHuesTraslator.SHADER_SHADOW`
     * StandardEffect() commented out
     * GetResource() return new byte[1]; (used by no longer used UltimaBatcher2D)
   * Fonts.cs
     * removes "ClassicUO.Renderer.fonts." and ".xnb" from fonts
   * RenderedText.cs
-    * ShaderHueTranslator.GetHueVector vs ShaderHuesTraslator.GetHueVector
+    * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
     * Adds Dispose() function
   * ShaderHueTranslator.cs
     * class renamed internal static class ShaderHueTranslator vs internal static class ShaderHuesTraslator. **Revert back and symlink the file**
