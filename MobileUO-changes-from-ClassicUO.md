@@ -266,7 +266,10 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * PackerHandlers.cs
     * OpenUrl(): adds if (UnityEngine.Application.isMobilePlatform) block
   * Plugin.cs
-    * 
+    * adds variable: private const string hardcodedInternalAssistantPath = "internal_assistant";
+    * removes [MarshalAs(UnmanagedType.FunctionPtr)] from variables
+    * adds LoadInternalAssistant() function
+    * Load(): comments out desktop loading, adds internal assistant
 * ClassicUO/src/Network/Encryption/
   * NONE
 * ClassicUO/src/Renderer/
