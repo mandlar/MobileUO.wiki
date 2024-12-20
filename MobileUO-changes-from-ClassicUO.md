@@ -306,19 +306,26 @@ Modified files inside of MobileUO from ClassicUO base. These are all the files t
   * **NONE**
 * ClassicUO/src/Utility/
   * Exstentions.cs
-    * 
+    * ExtractToDirectory(): commented out //NOTE: Commented out because ZipArchive is not available in Unity's .NET version, it seems, and also not needed //NOTE: since this is only used by the Updater class
   * QueuedPool.cs
+    * public readonly Stack<T> _pool; made public from private
   * UnsafeMemoryManager.cs
+    * UnsafeMemoryManager(), AsPointer(), ToStruct(), As(), Reinterpret(), DoubleStruct() commented out
+    * ToStruct(): //NOTE: __makeref and TypedReference usage breaks IL2CPP compiler, use Marshal class instead return Marshal.PtrToStructure<T>(ptr);
+    * SizeOf(): //NOTE: __makeref and TypedReference usage breaks IL2CPP compiler, use Marshal class instead return Marshal.SizeOf<T>();
   * ZLib.cs
+    * ZLib(): removes switch (SDL2.SDL.SDL_GetPlatform())
+    * class Compressor64 removed
+    * class CompressorUnix64 removed
 * ClassicUO/src/Utility/Collections/
-  * NONE
+  * **NONE**
 * ClassicUO/src/Utility/JSON/
-  * NONE
+  * **NONE**
 * ClassicUO/src/Utility/Logging/
-  * NONE
+  * **NONE**
 * ClassicUO/src/Utility/Platforms/
-  * NONE
+  * **NONE**
 * ClassicUO/src/Utility/StbTextedit/
-  * NONE
+  * **NONE**
 * ClassicUO/src/Utility/ZLib/
-  * NONE
+  * **NONE**
