@@ -34,8 +34,6 @@ Analyzed: 2024-12-22
       * made `public` from `protected`
       * /`/NOTE: My dispose related changes, see if they're still necessary` and `//NOTE: We force the sockets to disconnect in case they haven't already been disposed`
     * `SetScene()`: adds `//NOTE: Added this to be able to react to scene changes, mainly for calculating render scale factor Client.InvokeSceneChanged();`
-    * `SetWindowBorderless`: Adds SDL namespace to `SDL.SDL_SetWindowBordered()` and `SDL.SDL_GetCurrentDisplayMode()`
-      * Can it be removed?
     * `Update()`:
       * Comments out `Mouse.Update()` for new `MouseUpdate()`
       * Adds call to new `UnityInputUpdate();`
