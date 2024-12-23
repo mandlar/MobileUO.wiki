@@ -6,6 +6,13 @@ ClassicUO version: https://github.com/ClassicUO/ClassicUO/tree/303c2ae699ca02caa
 
 Analyzed: 2024-12-20
 
+* ClassicUO/src/
+  * Client.cs
+    * `public static GameController Game { get; set; }` removed `private` setter
+    * Adds `public static event Action SceneChanged;` and `public static void InvokeSceneChanged()`
+    * `Load()`: 
+      * Commented out `UltimaLive.Enable();`
+      * Commented out `UoAssist.Start();`
 * ClassicUO/src/Configuration/
   * Profile.cs
     * `public bool UseXBR { get; set; } = false;` from true
