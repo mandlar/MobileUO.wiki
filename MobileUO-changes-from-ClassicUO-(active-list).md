@@ -7,6 +7,34 @@ Things done:
 
 Analyzed: 2024-12-22
 
+* ClassicUO/src/
+  * Client.cs
+    * `public static GameController Game { get; set; }` removed `private` setter
+    * Adds `public static event Action SceneChanged;` and `public static void InvokeSceneChanged()`
+    * `Load()`: 
+      * Commented out `UltimaLive.Enable();`
+      * Commented out `UoAssist.Start();`
+  * CUOEnvironment.cs
+    * `public static string ExecutablePath = Path.GetDirectoryName(Assembly.GetEntryAssembly()?.Location);` removed `readonly`
+  * GameController.cs 
+    * Adds `using ClassicUO.Game.UI.Controls;`
+    * Adds variables `public UltimaBatcher2D Batcher => _uoSpriteBatch;` and `public static UnityEngine.TouchScreenKeyboard TouchScreenKeyboard;`
+    * `GameController()`: comments out  `_graphicDeviceManager.PreparingDeviceSettings += (sender, e) => e.GraphicsDeviceInformation.PresentationParameters.RenderTargetUsage = RenderTargetUsage.DiscardContents;`
+    * `Initialize()`: comments out `if (_graphicDeviceManager.GraphicsDevice.Adapter.IsProfileSupported(GraphicsProfile.HiDef)) _graphicDeviceManager.GraphicsProfile = GraphicsProfile.HiDef;`
+    * `LoadContent()`: 
+      * Adds `true` parameter to `_hues_sampler[0].SetData()`
+      * Adds `GraphicsDevice.Textures[1].UnityTexture.filterMode = UnityEngine.FilterMode.Point; GraphicsDevice.Textures[2].UnityTexture.filterMode = UnityEngine.FilterMode.Point;`
+    * `UnloadContent`:
+      * made `public` from `protected`
+      * /`/NOTE: My dispose related changes, see if they're still necessary` and `//NOTE: We force the sockets to disconnect in case they haven't already been disposed`
+    * `SetScene()`: adds `//NOTE: Added this to be able to react to scene changes, mainly for calculating render scale factor Client.InvokeSceneChanged();`
+    * `SetWindowBorderless`: Adds SDL namespace to `SDL.SDL_SetWindowBordered()` and `SDL.SDL_GetCurrentDisplayMode()`
+      * Can it be removed?
+    * `Update()`:
+      * Comments out `Mouse.Update()` for new `MouseUpdate()`
+      * Adds call to new `UnityInputUpdate();`
+    * `HandleSDLEvent()`: comments out block inside of `case SDL.SDL_EventType.SDL_KEYUP` for `if (e->key.keysym.sym == SDL_Keycode.SDLK_PRINTSCREEN)`
+    * Adds a number of unity private functions to help support input: `MouseUpdate()`, `UnityInputUpdate()`, `HandleChatMode()`, `ConvertUnityMousePosition()` and `SimulateMouse()`
 * ClassicUO/src/Configuration/
   * Profile.cs
     * `public bool UseXBR { get; set; } = false;` from true
