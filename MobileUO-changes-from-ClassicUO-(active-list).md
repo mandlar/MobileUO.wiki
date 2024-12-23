@@ -7,6 +7,8 @@ Things done:
 
 Aug 13 2020 - 303c2ae
 
+Sept 1 2020 - f5cfe28 https://github.com/ClassicUO/ClassicUO/compare/303c2ae..f5cfe28 
+
 Oct 1 2020 - 6ebbb6d https://github.com/ClassicUO/ClassicUO/compare/303c2ae..6ebbb6d
 
 Analyzed: 2024-12-22
