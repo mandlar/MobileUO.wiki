@@ -88,7 +88,8 @@ Analyzed: 2024-12-22
     * `Draw()`: `//Revert scaling during game scene drawing`
     * `DrawWorld()`: 
       * `//NOTE: This extra Clear is important, otherwise hall-of-mirrors effects can happen in areas which are not drawn, such as black tiles surrounding caves`
-      * Commented out `// DrawLights(batcher);`
+      * Commented out `// DrawLights(batcher);` 
+        * Gets renamed to `PrepareLightsRendering()`
   * LoginScene.cs
     * `Unload()`:` //NOTE: We force the login socket to disconnect in case it hasn't already been disposed`
 * ClassicUO/src/Game/UI/
