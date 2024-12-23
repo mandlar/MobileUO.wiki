@@ -5,6 +5,9 @@ This page is to keep track of what remains after making any changes since the or
 Things done:
 * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector` -> Renamed back; will be fixed again later in git history
 
+Aug 13 2020 - 303c2ae
+Oct 1 2020 - 6ebbb6d https://github.com/ClassicUO/ClassicUO/compare/303c2ae..6ebbb6d
+
 Analyzed: 2024-12-22
 
 * ClassicUO/src/
