@@ -116,7 +116,7 @@ Analyzed: 2024-12-20
   * HitBox.cs
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
   * HtmlControl.cs
-    * **No changes except white spaces. Convert to symlink**
+    * `OnMouseUp()`: adds `if (UnityEngine.Application.isMobilePlatform)` to `UnityEngine.Application.OpenURL(result.Link);`
   * ItemGump.cs
     * Added variable: `public static bool PixelCheck = false;`
     * `ShaderHueTranslator.GetHueVector` vs `ShaderHuesTraslator.GetHueVector`
