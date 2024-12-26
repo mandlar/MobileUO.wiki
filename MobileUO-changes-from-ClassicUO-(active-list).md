@@ -249,7 +249,7 @@ Analyzed: 2024-12-22
   * TileDataLoader.cs
     * adds `ClearResources();` override 
 * ClassicUO/src/Network/
-  * PackerHandlers.cs
+  * PacketHandlers.cs
     * `OpenUrl()`: adds `if (UnityEngine.Application.isMobilePlatform)` block
   * Plugin.cs
     * adds variable: `private const string hardcodedInternalAssistantPath = "internal_assistant";`
