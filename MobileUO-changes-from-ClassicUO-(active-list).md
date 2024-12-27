@@ -270,7 +270,7 @@ Analyzed: 2024-12-22
     * Adds `Dispose()` function
   * SpriteFont.cs
     * `Create()`: logic to load resource via Unity `var bytes = UnityEngine.Resources.Load<UnityEngine.TextAsset>(name).bytes;`
-  * Texture2DCache.CS
+  * Texture2DCache.CS -> SolidColorTextureCache.cs
     * Adds `Dispose()` function
   * UOTexture.cs
     * `PushData()`: adds keeptData optional parameter
